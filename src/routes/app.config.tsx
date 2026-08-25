@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  PageIntro,
   Panel,
   SectionTitle,
-  DemoBadge,
   TransparencyNotice,
 } from "@/components/passa5/primitives";
 import {
@@ -14,20 +14,15 @@ import { DEMO_CAMPANHA, DEMO_EQUIPE } from "@/data/demo-campanha";
 
 export const Route = createFileRoute("/app/config")({
   head: () => ({
-    meta: [
-      { title: "Configurações da campanha — Passa5" },
-      { name: "description", content: "Área eleitoral, campos do formulário público, equipe, privacidade e plano contratado." },
-      { property: "og:title", content: "Configurações da campanha — Passa5" },
-      { property: "og:description", content: "Área eleitoral, campos do formulário público, equipe, privacidade e plano contratado." },
-    ],
+    meta: [{ title: "Configurações — ContaVotos" }],
   }),
   component: Page,
 });
 
 function Linha({ termo, valor }: { termo: string; valor: string }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-3 py-3 first:pt-0 last:pb-0">
-      <dt className="text-body">{termo}</dt>
+    <div className="flex flex-wrap items-baseline justify-between gap-3 py-3.5 first:pt-0 last:pb-0">
+      <dt className="text-body text-ink">{termo}</dt>
       <dd className="text-body text-muted-foreground">{valor}</dd>
     </div>
   );
@@ -35,11 +30,11 @@ function Linha({ termo, valor }: { termo: string; valor: string }) {
 
 function Page() {
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-section font-semibold">Configurações da campanha</h1>
-        <DemoBadge />
-      </div>
+    <div className="grid gap-8">
+      <PageIntro
+        titulo="Configurações"
+        descricao="Área eleitoral, formulário público e regras de privacidade da campanha."
+      />
 
       <Panel>
         <SectionTitle>Campanha</SectionTitle>
@@ -50,10 +45,7 @@ function Page() {
             termo="Teste gratuito"
             valor={`${DEMO_CAMPANHA.trial_dias_restantes} dias restantes`}
           />
-          <Linha
-            termo="Integrantes"
-            valor={`${DEMO_EQUIPE.length} cadastrados`}
-          />
+          <Linha termo="Integrantes" valor={`${DEMO_EQUIPE.length} cadastrados`} />
         </dl>
       </Panel>
 
@@ -68,7 +60,7 @@ function Page() {
       </Panel>
 
       <Panel>
-        <SectionTitle>Regras fixas de privacidade e integridade</SectionTitle>
+        <SectionTitle>Privacidade e integridade</SectionTitle>
         <dl className="divide-y divide-border">
           <Linha
             termo="Supressão de pequenos grupos"
@@ -87,9 +79,6 @@ function Page() {
             valor={`${FRAUD_CONFIG.min_form_seconds} segundos`}
           />
         </dl>
-        <p className="mt-3 text-micro text-muted-foreground">
-          Estas regras não são configuráveis pelo candidato.
-        </p>
       </Panel>
 
       <TransparencyNotice />

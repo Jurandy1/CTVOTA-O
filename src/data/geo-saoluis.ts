@@ -1,5 +1,5 @@
 /**
- * Geografia agregada de São Luís/MA usada pelo mapa do Passa5.
+ * Geografia agregada de São Luís/MA usada pelo mapa do ContaVotos.
  *
  * REGRA DE PRIVACIDADE (não alterar sem revisão):
  * o CEP informado por quem declara apoio é convertido em UMA UNIDADE

@@ -19,7 +19,7 @@ import { formatarCpf } from "@/lib/cpf";
 export const Route = createFileRoute("/a/$linkId")({
   head: () => ({
     meta: [
-      { title: "Declarar apoio — Passa5" },
+      { title: "Declarar apoio — ContaVotos" },
       {
         name: "description",
         content: "Declare seu apoio a um candidato a Conselheiro Tutelar de São Luís/MA.",
@@ -68,7 +68,7 @@ function LinkInvalido() {
           to="/"
           className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-foreground px-4 text-body font-medium text-background"
         >
-          Ir para o Passa5
+          Ir para o ContaVotos
         </Link>
       </div>
     </div>
@@ -151,7 +151,7 @@ function FormularioDeApoio({
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col px-4 py-10">
       <div className="flex items-center justify-between gap-2">
-        <span className="metric text-body font-semibold">Passa5</span>
+        <span className="metric text-body font-semibold">ContaVotos</span>
         {DEMO_MODE ? <DemoBadge>Prévia · Supabase ainda não conectado</DemoBadge> : null}
       </div>
 
@@ -292,7 +292,7 @@ function FormularioDeApoio({
         <button
           type="submit"
           disabled={etapa === "enviando"}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-foreground px-4 text-body font-medium text-background disabled:opacity-60"
+          className="btn-ink min-h-12 w-full gap-2 disabled:opacity-60"
         >
           {etapa === "enviando" ? (
             <>
@@ -313,7 +313,7 @@ function FormularioDeApoio({
 function Confirmacao({ regiao }: { regiao: RegiaoResolvida }) {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-4 py-10 text-center">
-      <span className="metric text-body font-semibold">Passa5</span>
+      <span className="metric text-body font-semibold">ContaVotos</span>
       <h1 className="mt-6 text-[1.6rem] leading-tight font-semibold">Apoio declarado</h1>
       <p className="mt-2 max-w-prose text-body text-muted-foreground">
         Obrigado! Registramos seu apoio em <strong>{regiao.bairro}</strong>

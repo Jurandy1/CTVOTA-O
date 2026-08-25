@@ -10,21 +10,21 @@ export const Route = createFileRoute("/entrar")({
   ssr: false,
   beforeLoad: () => {
     if (sessaoAtiva()) {
-      throw redirect({ to: "/app/radar" });
+      throw redirect({ to: "/app" });
     }
   },
   head: () => ({
     meta: [
-      { title: "Entrar — Passa5" },
+      { title: "Entrar — ContaVotos" },
       {
         name: "description",
         content:
-          "Acesse o painel da sua campanha no Passa5 para ver apoios declarados, equipe e referências históricas da sua área.",
+          "Acesse o painel da sua campanha no ContaVotos para ver apoios declarados, equipe e referências históricas da sua área.",
       },
-      { property: "og:title", content: "Entrar — Passa5" },
+      { property: "og:title", content: "Entrar — ContaVotos" },
       {
         property: "og:description",
-        content: "Acesso ao painel de campanha do Passa5.",
+        content: "Acesso ao painel de campanha do ContaVotos.",
       },
     ],
   }),
@@ -47,7 +47,7 @@ function Entrar() {
     }
 
     iniciarSessao();
-    void navigate({ to: "/app/radar" });
+    void navigate({ to: "/app" });
   }
 
   return (
@@ -98,10 +98,7 @@ function Entrar() {
                 {erro}
               </p>
             ) : null}
-            <button
-              type="submit"
-              className="inline-flex h-12 items-center justify-center rounded-md bg-primary text-body font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
+            <button type="submit" className="btn-ink h-12">
               Entrar
             </button>
           </form>

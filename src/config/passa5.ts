@@ -1,7 +1,10 @@
 /**
- * Configuração central do Passa5.
+ * Configuração central do ContaVotos.
  * Regras numéricas vivem SOMENTE aqui — nunca duplicadas em componentes ou testes.
  */
+
+export const PRODUCT_NAME = "ContaVotos";
+export const PRODUCT_MARK = "CONTAVOTOS";
 
 export const FRAUD_CONFIG = {
   rate_limit_window_hours: 24,
@@ -53,7 +56,7 @@ export const PLANOS: Plano[] = [
   {
     id: "campanha",
     nome: "Campanha",
-    preco: 597,
+    preco: 30,
     integrantes: "até 60 integrantes",
     destaque: true,
     itens: [
@@ -81,6 +84,9 @@ export const TRIAL = {
   cartao: false,
   apos_expirar: "modo leitura",
 } as const;
+
+export const PLANO_CAMPANHA = PLANOS.find((p) => p.id === "campanha")!;
+export const PERIODO_COBRANCA = "por mês";
 
 export const formatInt = (n: number) => n.toLocaleString("pt-BR");
 export const formatBRL = (n: number) =>

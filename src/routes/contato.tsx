@@ -5,13 +5,13 @@ import { Panel, PendingBadge } from "@/components/passa5/primitives";
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato — Passa5" },
+      { title: "Contato — ContaVotos" },
       {
         name: "description",
         content:
-          "Fale com a equipe do Passa5 sobre contratação, dúvidas de campanha em São Luís/MA ou solicitações de privacidade.",
+          "Fale com a equipe do ContaVotos sobre contratação, dúvidas de campanha em São Luís/MA ou solicitações de privacidade.",
       },
-      { property: "og:title", content: "Contato — Passa5" },
+      { property: "og:title", content: "Contato — ContaVotos" },
       {
         property: "og:description",
         content: "Atendimento a candidatos e solicitações de privacidade.",

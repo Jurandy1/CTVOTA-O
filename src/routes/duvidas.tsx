@@ -12,13 +12,13 @@ import { CASO_INIDONEO_2023 } from "@/data/historico-2023";
 export const Route = createFileRoute("/duvidas")({
   head: () => ({
     meta: [
-      { title: "Dúvidas frequentes — Passa5" },
+      { title: "Dúvidas frequentes — ContaVotos" },
       {
         name: "description",
         content:
-          "O que o Passa5 mede, o que não mede, como tratamos CPF e nome do eleitor e por que a estimativa aparece como faixa.",
+          "O que o ContaVotos mede, o que não mede, como tratamos CPF e nome do eleitor e por que a estimativa aparece como faixa.",
       },
-      { property: "og:title", content: "Dúvidas frequentes — Passa5" },
+      { property: "og:title", content: "Dúvidas frequentes — ContaVotos" },
       {
         property: "og:description",
         content:
@@ -31,8 +31,8 @@ export const Route = createFileRoute("/duvidas")({
 
 const FAQ = [
   {
-    q: "O Passa5 é pesquisa eleitoral?",
-    a: "Não. O Passa5 registra apoios declarados voluntariamente por pessoas que acessaram os links da sua campanha. Não é pesquisa eleitoral registrada, não representa a apuração oficial e não garante o comportamento de ninguém no dia da escolha.",
+    q: "O ContaVotos é pesquisa eleitoral?",
+    a: "Não. O ContaVotos registra apoios declarados voluntariamente por pessoas que acessaram os links da sua campanha. Não é pesquisa eleitoral registrada, não representa a apuração oficial e não garante o comportamento de ninguém no dia da escolha.",
   },
   {
     q: "A campanha vê quem declarou apoio?",

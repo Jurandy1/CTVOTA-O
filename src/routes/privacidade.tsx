@@ -5,13 +5,13 @@ import { Panel, PendingBadge } from "@/components/passa5/primitives";
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de privacidade — Passa5" },
+      { title: "Política de privacidade — ContaVotos" },
       {
         name: "description",
         content:
-          "Quais dados o Passa5 coleta no formulário de apoio, por quanto tempo mantém e como o eleitor exerce seus direitos.",
+          "Quais dados o ContaVotos coleta no formulário de apoio, por quanto tempo mantém e como o eleitor exerce seus direitos.",
       },
-      { property: "og:title", content: "Política de privacidade — Passa5" },
+      { property: "og:title", content: "Política de privacidade — ContaVotos" },
       {
         property: "og:description",
         content:

@@ -1,5 +1,5 @@
 /**
- * Dados de DEMONSTRAÇÃO do Passa5.
+ * Dados de DEMONSTRAÇÃO do ContaVotos.
  *
  * ATENÇÃO: nada aqui é real. São valores fictícios (porém plausíveis para a
  * área Itaqui-Bacanga, São Luís/MA) usados apenas para visualizar as telas
@@ -16,6 +16,7 @@ export const DEMO_MODE = true;
 
 export const DEMO_CAMPANHA = {
   candidato: "Candidatura de demonstração",
+  primeiro_nome: "Raimunda",
   area: "Itaqui-Bacanga",
   area_slug: "itaqui-bacanga",
   plano: "Campanha",

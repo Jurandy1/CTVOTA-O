@@ -1,10 +1,5 @@
 /**
- * MOCKUPS DE INTERFACE — apenas ilustração visual do produto.
- *
- * Todos os números destes componentes são DEMONSTRATIVOS e existem só para
- * mostrar a aparência da interface. Nunca representam dados reais de campanha,
- * nunca são apresentados como resultado e nunca vêm do backend.
- * Sempre acompanhados do rótulo "Exemplo de visualização".
+ * MOCKUPS DE INTERFACE — ilustração visual do produto na landing.
  */
 
 import { cn } from "@/lib/utils";
@@ -14,17 +9,16 @@ export function ExampleTag({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-micro tracking-wide text-muted-foreground uppercase",
+        "inline-flex items-center gap-1.5 text-micro text-muted-foreground",
         className,
       )}
     >
-      <span className="size-1 rounded-full bg-border-strong" aria-hidden />
+      <span className="size-1.5 rounded-full bg-primary" aria-hidden />
       Exemplo de visualização
     </span>
   );
 }
 
-/** Moldura discreta de "janela do produto". */
 export function UiFrame({
   titulo,
   children,
@@ -38,36 +32,23 @@ export function UiFrame({
     <figure
       aria-hidden
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-card",
+        "overflow-hidden rounded-2xl border border-border bg-card shadow-raised",
         className,
       )}
     >
-      <div className="flex items-center gap-2 border-b border-border bg-surface px-3 py-2">
-        <span className="size-1.5 rounded-full bg-border-strong" />
-        <span className="metric text-micro text-muted-foreground">{titulo}</span>
+      <div className="flex items-center gap-2 border-b border-border bg-surface px-4 py-2.5">
+        <span className="size-2 rounded-full bg-border-strong" />
+        <span className="size-2 rounded-full bg-border-strong" />
+        <span className="size-2 rounded-full bg-border-strong" />
+        <span className="ml-2 text-micro text-muted-foreground">{titulo}</span>
       </div>
-      <div className="p-3 sm:p-4">{children}</div>
+      <div className="p-4 sm:p-5">{children}</div>
     </figure>
   );
 }
 
-function Bar({ pct, tone = "ink" }: { pct: number; tone?: "ink" | "green" }) {
-  return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
-      <div
-        className={cn(
-          "h-full rounded-full",
-          tone === "green" ? "bg-success" : "bg-foreground",
-        )}
-        style={{ width: `${pct}%` }}
-      />
-    </div>
-  );
-}
-
-const SPARK = [8, 11, 10, 15, 19, 18, 24, 27, 31, 30, 38, 44];
-
 export function Sparkline({ className }: { className?: string }) {
+  const SPARK = [8, 11, 10, 15, 19, 18, 24, 27, 31, 30, 38, 44];
   const max = Math.max(...SPARK);
   const pts = SPARK.map((v, i) => {
     const x = (i / (SPARK.length - 1)) * 100;
@@ -85,22 +66,19 @@ export function Sparkline({ className }: { className?: string }) {
       <polyline
         points={pts}
         fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
+        stroke="var(--primary)"
+        strokeWidth="1.5"
         vectorEffect="non-scaling-stroke"
-        className="text-success"
         strokeLinejoin="round"
       />
     </svg>
   );
 }
 
-const MAP_CELLS = [
-  0, 1, 2, 1, 0, 0, 1, 3, 3, 2, 1, 0, 2, 3, 2, 1, 3, 1, 1, 2, 1, 0, 2, 1,
-];
-
-/** Mapa abstrato agregado: células, nunca pontos individuais. */
 export function MiniMap({ className }: { className?: string }) {
+  const MAP_CELLS = [
+    0, 1, 2, 1, 0, 0, 1, 3, 3, 2, 1, 0, 2, 3, 2, 1, 3, 1, 1, 2, 1, 0, 2, 1,
+  ];
   return (
     <div className={cn("grid grid-cols-6 gap-1", className)} aria-hidden>
       {MAP_CELLS.map((level, i) => (
@@ -109,9 +87,9 @@ export function MiniMap({ className }: { className?: string }) {
           className={cn(
             "aspect-square rounded-sm",
             level === 0 && "bg-surface-2",
-            level === 1 && "bg-success/25",
-            level === 2 && "bg-success/50",
-            level === 3 && "bg-success/80",
+            level === 1 && "bg-primary/20",
+            level === 2 && "bg-primary/50",
+            level === 3 && "bg-primary",
           )}
         />
       ))}
@@ -119,103 +97,67 @@ export function MiniMap({ className }: { className?: string }) {
   );
 }
 
-/** Mockup principal do radar, usado no hero. */
 export function DashboardMockup({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-card",
+        "overflow-hidden rounded-2xl border border-border bg-card shadow-raised",
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-2.5">
-        <span className="metric text-micro font-medium">Passa5 · Radar</span>
-        <span className="text-micro text-muted-foreground">
-          Itaqui-Bacanga
+      <div className="flex items-center gap-2 border-b border-border bg-surface px-4 py-2.5">
+        <span className="size-2 rounded-full bg-border-strong" />
+        <span className="size-2 rounded-full bg-border-strong" />
+        <span className="size-2 rounded-full bg-border-strong" />
+        <span className="ml-2 text-micro text-muted-foreground">
+          passa5.app / visão geral
         </span>
       </div>
 
-      <div className="grid gap-px bg-border sm:grid-cols-5">
-        <div className="bg-card p-4 sm:col-span-3">
-          <p className="text-micro tracking-wide text-muted-foreground uppercase">
-            Apoios declarados
-          </p>
-          <p
-            data-numeric
-            className="metric mt-1 text-[2.75rem] leading-none font-semibold"
-          >
-            428
-          </p>
-          <div className="mt-4 space-y-2">
-            <Bar pct={64} tone="green" />
-            <div className="flex justify-between text-micro text-muted-foreground">
-              <span>0</span>
-              <span data-numeric className="metric">
-                linha de corte 2023 · 672
-              </span>
-            </div>
-          </div>
-          <div className="mt-4 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-micro tracking-wide text-muted-foreground uppercase">
-                Ritmo
-              </p>
-              <p data-numeric className="metric text-body font-medium">
-                +37 / 7 dias
-              </p>
-            </div>
-            <Sparkline className="max-w-[55%]" />
-          </div>
-
-          <dl className="mt-4 grid grid-cols-4 gap-3 border-t border-border pt-4">
-            {[
-              ["Cliques", "1.204"],
-              ["Iniciados", "612"],
-              ["Enviados", "451"],
-              ["Aceitos", "428"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-micro text-muted-foreground">{k}</dt>
-                <dd data-numeric className="metric text-body font-medium">
-                  {v}
-                </dd>
-              </div>
-            ))}
-          </dl>
+      <div className="grid gap-4 bg-background p-4 sm:p-5">
+        <div>
+          <p className="text-body font-semibold text-ink">Olá, Raimunda</p>
+          <p className="text-micro text-muted-foreground">Sua campanha está avançando.</p>
         </div>
-
-        <div className="grid gap-px bg-border sm:col-span-2">
-          <div className="bg-card p-4">
-            <p className="text-micro tracking-wide text-muted-foreground uppercase">
-              Origem por região
-            </p>
-            <MiniMap className="mt-3" />
-          </div>
-          <div className="bg-card p-4">
-            <p className="text-micro tracking-wide text-muted-foreground uppercase">
-              Equipe
-            </p>
-            <ul className="mt-2 space-y-2">
-              {[
-                ["Link A", 96],
-                ["Link K", 74],
-                ["Link B", 58],
-              ].map(([nome, valor]) => (
-                <li key={String(nome)} className="flex items-center gap-2">
-                  <span className="metric w-[3.75rem] shrink-0 text-micro text-muted-foreground">
-                    {nome}
-                  </span>
-                  <Bar pct={Number(valor)} />
-                  <span
-                    data-numeric
-                    className="metric w-6 shrink-0 text-right text-micro"
-                  >
-                    {valor}
-                  </span>
-                </li>
-              ))}
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            ["428", "Apoios"],
+            ["+37", "7 dias"],
+            ["64%", "Referência"],
+            ["244", "Faltam"],
+          ].map(([n, l]) => (
+            <div key={l} className="rounded-xl bg-card p-3 ring-1 ring-border">
+              <p data-numeric className="metric text-xl font-semibold text-ink">
+                {n}
+              </p>
+              <p className="mt-1 text-micro text-muted-foreground">{l}</p>
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl bg-card p-3 ring-1 ring-border">
+            <p className="text-micro text-muted-foreground">Regiões</p>
+            <ul className="mt-2 space-y-1.5 text-micro">
+              <li className="flex justify-between">
+                <span>Anjo da Guarda</span>
+                <span data-numeric className="metric font-medium">84</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Vila Embratel</span>
+                <span data-numeric className="metric font-medium">71</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Sá Viana</span>
+                <span data-numeric className="metric font-medium">58</span>
+              </li>
             </ul>
+          </div>
+          <div className="rounded-xl bg-card p-3 ring-1 ring-border">
+            <p className="text-micro text-muted-foreground">Equipe</p>
+            <p className="mt-2 text-body font-medium text-ink">Raimunda Sousa</p>
+            <p className="text-micro text-muted-foreground">96 apoios · +9 esta semana</p>
+            <Sparkline className="mt-3" />
           </div>
         </div>
       </div>
@@ -223,37 +165,14 @@ export function DashboardMockup({ className }: { className?: string }) {
   );
 }
 
-/** Mockup do formulário público de apoio. */
 export function FormMockup({ className }: { className?: string }) {
   return (
     <UiFrame titulo="passa5.app / a-7f2" className={className}>
       <div className="space-y-3">
         <div>
-          <p className="text-micro tracking-wide text-muted-foreground uppercase">
-            Bairro
-          </p>
-          <div className="mt-1 flex h-9 items-center rounded-md border border-border px-2.5 text-body">
+          <p className="text-micro text-muted-foreground">Bairro</p>
+          <div className="mt-1 flex h-10 items-center rounded-xl border border-border px-3 text-body">
             Vila Embratel
-          </div>
-        </div>
-        <div>
-          <p className="text-micro tracking-wide text-muted-foreground uppercase">
-            Você pretende apoiar?
-          </p>
-          <div className="mt-1 grid grid-cols-3 gap-1.5">
-            {["Sim", "Talvez", "Não decidi"].map((o, i) => (
-              <span
-                key={o}
-                className={cn(
-                  "flex h-9 items-center justify-center rounded-md border text-micro",
-                  i === 0
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted-foreground",
-                )}
-              >
-                {o}
-              </span>
-            ))}
           </div>
         </div>
         <p className="text-micro text-muted-foreground">
@@ -264,11 +183,8 @@ export function FormMockup({ className }: { className?: string }) {
   );
 }
 
-/** Barras de referência para a seção de projeção. */
 export function ProjectionScale({
   label,
-  marker,
-  range,
 }: {
   label: string;
   marker?: number | undefined;
@@ -276,22 +192,9 @@ export function ProjectionScale({
 }) {
   return (
     <div className="py-4">
-      <p className="text-micro tracking-wide text-muted-foreground uppercase">
-        {label}
-      </p>
-      <div className="relative mt-3 h-px w-full bg-border-strong">
-        {range ? (
-          <span
-            className="absolute -top-1 h-2 rounded-full bg-success/35"
-            style={{ left: `${range[0]}%`, width: `${range[1] - range[0]}%` }}
-          />
-        ) : null}
-        {typeof marker === "number" ? (
-          <span
-            className="absolute -top-[3px] size-1.75 -translate-x-1/2 rounded-full bg-foreground"
-            style={{ left: `${marker}%` }}
-          />
-        ) : null}
+      <p className="text-micro text-muted-foreground">{label}</p>
+      <div className="relative mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
+        <span className="absolute inset-y-0 left-0 w-[64%] rounded-full bg-primary" />
       </div>
     </div>
   );

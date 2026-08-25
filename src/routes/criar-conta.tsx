@@ -12,13 +12,13 @@ import { contasRepository, validarConta } from "@/lib/conta";
 export const Route = createFileRoute("/criar-conta")({
   head: () => ({
     meta: [
-      { title: "Criar campanha — Passa5" },
+      { title: "Criar campanha — ContaVotos" },
       {
         name: "description",
         content:
-          "Crie sua campanha no Passa5, escolha sua área em São Luís/MA e comece o teste de 14 dias sem cartão.",
+          "Crie sua campanha no ContaVotos, escolha sua área em São Luís/MA e comece o teste de 14 dias sem cartão.",
       },
-      { property: "og:title", content: "Criar campanha — Passa5" },
+      { property: "og:title", content: "Criar campanha — ContaVotos" },
       {
         property: "og:description",
         content: "Cadastro de campanha para candidatos a Conselheiro Tutelar de São Luís/MA.",
@@ -145,7 +145,7 @@ function CriarConta() {
                 <button
                   type="submit"
                   disabled={enviando}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary text-body font-medium text-primary-foreground disabled:opacity-60"
+                  className="btn-ink h-12 gap-2 disabled:opacity-60"
                 >
                   {enviando ? (
                     <>

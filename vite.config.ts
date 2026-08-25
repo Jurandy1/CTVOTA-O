@@ -19,7 +19,7 @@ export default defineConfig({
       },
       server: { entry: "server" },
     }),
-    nitro(process.env.VERCEL ? { preset: "vercel" } : {}),
+    nitro(process.env["VERCEL"] ? { preset: "vercel" } : {}),
     viteReact(),
   ],
   resolve: {
