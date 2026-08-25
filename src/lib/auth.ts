@@ -2,8 +2,8 @@ const SESSION_KEY = "passa5_demo_session";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 14;
 
 export const DEMO_LOGIN = {
-  email: "demo@passa5.app",
-  password: "CtVota#2026",
+  email: "teste@gmail.com",
+  password: "123456788",
 } as const;
 
 export function autenticar(email: string, senha: string): boolean {

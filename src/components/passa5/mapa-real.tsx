@@ -25,7 +25,6 @@ export interface CamadasMapa {
 /** Estilo raster Carto/OpenStreetMap — não exige chave de API. */
 const STYLE = {
   version: 8 as const,
-  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
   sources: {
     carto: {
       type: "raster" as const,
@@ -53,11 +52,74 @@ function toGeoJSON(regioes: RegiaoMapa[]) {
         nome: r.nome,
         apoios: r.apoios,
         ritmo_7d: r.ritmo_7d,
-        visivel: r.visivel,
-        rotulo: r.visivel ? String(r.apoios) : "",
+        visivel: r.visivel ? 1 : 0,
       },
     })),
   };
+}
+
+function corApoios(n: number) {
+  if (n >= 70) return "#12603a";
+  if (n >= 30) return "#2f9e63";
+  return "#7fc79a";
+}
+
+function tamanhoBolha(n: number, visivel: boolean) {
+  if (!visivel) return 16;
+  return Math.round(Math.min(56, Math.max(28, 14 + Math.sqrt(n) * 4.2)));
+}
+
+function criarMarcador(
+  r: RegiaoMapa,
+  camadas: CamadasMapa,
+  onSelecionar?: (id: string) => void,
+) {
+  const wrap = document.createElement("div");
+  wrap.style.cssText =
+    "display:flex;flex-direction:column;align-items:center;pointer-events:auto;";
+
+  if (camadas.apoios) {
+    const bolha = document.createElement("button");
+    bolha.type = "button";
+    const size = tamanhoBolha(r.apoios, r.visivel);
+    bolha.style.cssText = [
+      `width:${size}px`,
+      `height:${size}px`,
+      "border-radius:9999px",
+      "display:flex",
+      "align-items:center",
+      "justify-content:center",
+      "font:600 12px/1 Geist,system-ui,sans-serif",
+      "color:#fff",
+      "cursor:pointer",
+      "box-shadow:0 1px 4px rgba(0,0,0,0.25)",
+      r.visivel
+        ? `background:${corApoios(r.apoios)};border:2px solid #fff`
+        : "background:#fff;border:1.5px solid #71717a;color:#71717a",
+    ].join(";");
+    bolha.textContent = r.visivel ? String(r.apoios) : "";
+    bolha.setAttribute(
+      "aria-label",
+      r.visivel
+        ? `${r.nome}: ${r.apoios} apoios`
+        : `${r.nome}: poucos apoios para exibir o número`,
+    );
+    bolha.addEventListener("click", (e) => {
+      e.stopPropagation();
+      onSelecionar?.(r.id);
+    });
+    wrap.appendChild(bolha);
+  }
+
+  if (camadas.regioes) {
+    const nome = document.createElement("span");
+    nome.textContent = r.nome;
+    nome.style.cssText =
+      "margin-top:3px;padding:0 4px;font:500 11px/1.2 Geist,system-ui,sans-serif;color:#18181b;background:rgba(255,255,255,0.86);border-radius:4px;white-space:nowrap;pointer-events:none;";
+    wrap.appendChild(nome);
+  }
+
+  return wrap;
 }
 
 export interface MapaCampanhaProps {
@@ -88,6 +150,8 @@ export function MapaCampanha({
 }: MapaCampanhaProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
+  const libRef = useRef<any>(null);
+  const markersRef = useRef<any[]>([]);
   const roRef = useRef<ResizeObserver | null>(null);
   const onSelRef = useRef(onSelecionar);
   onSelRef.current = onSelecionar;
@@ -95,6 +159,26 @@ export function MapaCampanha({
   const [erro, setErro] = useState(false);
 
   const view = AREA_VIEW[areaSlug] ?? AREA_VIEW["itaqui-bacanga"]!;
+
+  function limparMarcadores() {
+    for (const m of markersRef.current) m.remove();
+    markersRef.current = [];
+  }
+
+  function desenharMarcadores(lista: RegiaoMapa[], atual: CamadasMapa) {
+    const map = mapRef.current;
+    const maplibregl = libRef.current;
+    if (!map || !maplibregl) return;
+    limparMarcadores();
+    if (!atual.apoios && !atual.regioes) return;
+    for (const r of lista) {
+      const el = criarMarcador(r, atual, (id) => onSelRef.current?.(id));
+      const marker = new maplibregl.Marker({ element: el, anchor: "center" })
+        .setLngLat([r.lng, r.lat])
+        .addTo(map);
+      markersRef.current.push(marker);
+    }
+  }
 
   useEffect(() => {
     let cancelado = false;
@@ -105,6 +189,16 @@ export function MapaCampanha({
         const maplibregl = await import("maplibre-gl");
         if (cancelado || !containerRef.current) return;
 
+        try {
+          const workerMod = await import(
+            "maplibre-gl/dist/maplibre-gl-worker.mjs?url"
+          );
+          maplibregl.setWorkerUrl(workerMod.default);
+        } catch {
+          // Sem worker o mapa-base e os marcadores DOM ainda funcionam.
+        }
+
+        libRef.current = maplibregl;
         map = new maplibregl.Map({
           container: containerRef.current,
           style: STYLE,
@@ -114,7 +208,6 @@ export function MapaCampanha({
           maxZoom: MAX_ZOOM_PRIVACIDADE,
           interactive: interativo,
           attributionControl: { compact: true },
-          canvasContextAttributes: { preserveDrawingBuffer: true },
         });
         mapRef.current = map;
 
@@ -137,7 +230,7 @@ export function MapaCampanha({
             id: "heat",
             type: "heatmap",
             source: "regioes",
-            filter: ["==", ["get", "visivel"], true],
+            filter: ["==", ["get", "visivel"], 1],
             paint: {
               "heatmap-weight": ["interpolate", ["linear"], ["get", "apoios"], 0, 0.1, 90, 1],
               "heatmap-intensity": 1.6,
@@ -153,98 +246,14 @@ export function MapaCampanha({
                 1, "rgba(15,94,55,0.85)",
               ],
             },
-          });
-
-          // Regiões sem métrica: círculo neutro, vazado, sem número.
-          map.addLayer({
-            id: "insuficiente",
-            type: "circle",
-            source: "regioes",
-            filter: ["==", ["get", "visivel"], false],
-            paint: {
-              "circle-radius": 7,
-              "circle-color": "rgba(255,255,255,0.9)",
-              "circle-stroke-color": "#71717a",
-              "circle-stroke-width": 1.5,
-              "circle-stroke-opacity": 0.9,
-            },
-          });
-
-          map.addLayer({
-            id: "bolhas",
-            type: "circle",
-            source: "regioes",
-            filter: ["==", ["get", "visivel"], true],
-            paint: {
-              "circle-radius": [
-                "interpolate",
-                ["linear"],
-                ["sqrt", ["get", "apoios"]],
-                2, 12,
-                9.2, 28,
-              ],
-              "circle-color": [
-                "interpolate",
-                ["linear"],
-                ["get", "apoios"],
-                5, "#7fc79a",
-                40, "#2f9e63",
-                85, "#12603a",
-              ],
-              "circle-opacity": 0.92,
-              "circle-stroke-color": "#ffffff",
-              "circle-stroke-width": 2,
-            },
-          });
-
-          map.addLayer({
-            id: "numeros",
-            type: "symbol",
-            source: "regioes",
-            filter: ["==", ["get", "visivel"], true],
             layout: {
-              "text-field": ["get", "rotulo"],
-              "text-font": ["Noto Sans Bold"],
-              "text-size": 13,
-              "text-allow-overlap": true,
-            },
-            paint: { "text-color": "#ffffff" },
-          });
-
-          map.addLayer({
-            id: "nomes",
-            type: "symbol",
-            source: "regioes",
-            minzoom: 11.2,
-            layout: {
-              "text-field": ["get", "nome"],
-              "text-font": ["Noto Sans Regular"],
-              "text-size": 12,
-              "text-offset": [0, 1.9],
-              "text-anchor": "top",
-            },
-            paint: {
-              "text-color": "#18181b",
-              "text-halo-color": "#ffffff",
-              "text-halo-width": 1.6,
+              visibility: camadas.crescimento ? "visible" : "none",
             },
           });
 
-          if (interativo) {
-            for (const id of ["bolhas", "numeros"]) {
-              map.on("click", id, (e: any) => {
-                const f = e.features?.[0];
-                if (f) onSelRef.current?.(f.properties.id);
-              });
-              map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
-              map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
-            }
-          }
-
+          desenharMarcadores(regioes, camadas);
           setPronto(true);
         });
-
-        map.on("error", () => setErro(true));
       } catch {
         setErro(true);
       }
@@ -252,34 +261,33 @@ export function MapaCampanha({
 
     return () => {
       cancelado = true;
+      limparMarcadores();
       roRef.current?.disconnect();
       mapRef.current = null;
+      libRef.current = null;
       map?.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [areaSlug, interativo, controles]);
 
-  // Atualiza dados quando os filtros mudam.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !pronto) return;
     map.getSource("regioes")?.setData(toGeoJSON(regioes));
-  }, [regioes, pronto]);
+    desenharMarcadores(regioes, camadas);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [regioes, camadas, pronto]);
 
-  // Liga/desliga camadas.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !pronto) return;
-    const set = (layer: string, on: boolean) =>
-      map.setLayoutProperty(layer, "visibility", on ? "visible" : "none");
-    set("bolhas", camadas.apoios);
-    set("numeros", camadas.apoios);
-    set("insuficiente", camadas.apoios || camadas.regioes);
-    set("heat", camadas.crescimento);
-    set("nomes", camadas.regioes);
+    map.setLayoutProperty(
+      "heat",
+      "visibility",
+      camadas.crescimento ? "visible" : "none",
+    );
   }, [camadas, pronto]);
 
-  // Reenquadra na área da campanha.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !pronto || recentrarKey === 0) return;
